@@ -1,0 +1,840 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap");
+
+:root {
+  --bg: #08040f;
+  --bg-soft: #12091f;
+  --panel: rgba(25, 12, 42, .72);
+  --line: rgba(199, 117, 255, .22);
+  --text: #f8f3ff;
+  --muted: #b5a5c7;
+  --purple: #b967ff;
+  --purple-bright: #d899ff;
+  --pink: #ff63df;
+  --cyan: #7bf8ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); }
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(143, 55, 255, .22), transparent 28rem),
+    radial-gradient(circle at 85% 28%, rgba(255, 47, 214, .12), transparent 24rem),
+    linear-gradient(rgba(169, 86, 255, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 86, 255, .055) 1px, transparent 1px),
+    var(--bg);
+  background-size: auto, auto, 34px 34px, 34px 34px, auto;
+  color: var(--text);
+  font: 16px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(220, 153, 255, .035) 50%, transparent 60%);
+  background-size: 220% 100%;
+  animation: ambient-sweep 12s linear infinite;
+}
+
+h1, h2, .brand {
+  font-family: "Chakra Petch", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+h1 {
+  max-width: 18ch;
+  font-size: clamp(2.35rem, 6vw, 4.6rem);
+  margin-bottom: 1.25rem;
+  letter-spacing: -.045em;
+  text-shadow: 0 0 32px rgba(185, 103, 255, .34);
+}
+
+h2 { font-size: 1.4rem; margin-bottom: .55rem; }
+p { color: var(--muted); max-width: 70ch; }
+a { color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { color: var(--purple-bright); }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem 5vw;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 4, 15, .78);
+  backdrop-filter: blur(18px);
+}
+
+nav a { transition: color .2s ease, text-shadow .2s ease; }
+nav a:hover, nav a:focus-visible { text-shadow: 0 0 14px rgba(185, 103, 255, .8); }
+.brand { font-weight: 700; color: var(--purple-bright); margin-right: auto; letter-spacing: .04em; }
+
+main { max-width: 1050px; margin: auto; padding: 4.5rem 5vw 6rem; }
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+  animation: reveal .7s ease-out both;
+}
+
+.hero > div > p { font-size: 1.1rem; }
+
+.neuron {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem;
+  border: 1px solid rgba(185, 103, 255, .55);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgba(42, 18, 68, .9), rgba(13, 7, 25, .92));
+  box-shadow: 0 0 0 1px rgba(185, 103, 255, .08), 0 0 45px rgba(157, 71, 255, .18);
+}
+
+.neuron::after {
+  content: "";
+  position: absolute;
+  width: 10rem;
+  height: 10rem;
+  top: -7rem;
+  right: -5rem;
+  border-radius: 50%;
+  background: var(--purple);
+  filter: blur(55px);
+  opacity: .38;
+  animation: float-glow 5s ease-in-out infinite;
+}
+
+.neuron h2 { position: relative; z-index: 1; }
+label { display: grid; grid-template-columns: 6rem 1fr 3rem; gap: .75rem; align-items: center; }
+input { accent-color: var(--purple); width: 100%; }
+code { font-family: ui-monospace, monospace; color: var(--cyan); }
+.bar { height: 8px; overflow: hidden; border-radius: 99px; background: rgba(185, 103, 255, .13); margin-top: .75rem; }
+.bar div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--purple), var(--pink), var(--cyan));
+  box-shadow: 0 0 16px var(--purple);
+  transition: width .22s ease;
+}
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin-top: 5rem;
+}
+
+.index li {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgba(35, 15, 54, .78), rgba(12, 7, 23, .9));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035);
+  animation: reveal .65s ease-out both;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.index li:nth-child(2) { animation-delay: .12s; }
+.index li:nth-child(3) { animation-delay: .24s; }
+.index li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(transparent, var(--purple), var(--pink), transparent);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.index li:hover {
+  transform: translateY(-7px);
+  border-color: rgba(185, 103, 255, .65);
+  box-shadow: 0 14px 45px rgba(129, 48, 217, .22), 0 0 24px rgba(185, 103, 255, .12);
+}
+.index li:hover::before { opacity: 1; }
+.index a { display: block; height: 100%; padding: 1.65rem; }
+.course-number {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  color: var(--purple-bright);
+  font: 600 .72rem/1 "Chakra Petch", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.course-link { display: inline-block; margin-top: 1.2rem; color: var(--purple-bright); font-weight: 500; }
+.course-link span { display: inline-block; transition: transform .2s ease; }
+.index li:hover .course-link span { transform: translateX(.35rem); }
+
+article section {
+  border-top: 1px solid var(--line);
+  padding: 1.75rem 0;
+}
+article section:first-of-type { margin-top: 2.5rem; }
+pre {
+  margin-top: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--purple);
+  border-radius: .5rem;
+  background: var(--panel);
+  box-shadow: 0 0 24px rgba(185, 103, 255, .08);
+}
+
+.admin { max-width: 36rem; }
+.admin label { display: block; margin-bottom: 1rem; }
+.admin input, textarea {
+  display: block;
+  width: 100%;
+  padding: .65rem;
+  margin-top: .35rem;
+  background: rgba(22, 10, 38, .9);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font: inherit;
+}
+.admin input:focus, .admin textarea:focus { outline: 1px solid var(--purple); box-shadow: 0 0 16px rgba(185, 103, 255, .25); }
+button {
+  padding: .65rem 1.2rem;
+  margin: 0 .75rem .75rem 0;
+  border: 0;
+  border-radius: .5rem;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(185, 103, 255, .28);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(185, 103, 255, .45); }
+
+.topic-hero {
+  position: relative;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 99, 223, .18), transparent 16rem),
+    linear-gradient(145deg, rgba(42, 18, 68, .88), rgba(12, 7, 23, .94));
+  box-shadow: 0 0 60px rgba(157, 71, 255, .15);
+  animation: reveal .65s ease-out both;
+}
+
+.topic-hero::after {
+  content: "";
+  position: absolute;
+  width: 14rem;
+  height: 14rem;
+  right: -7rem;
+  bottom: -8rem;
+  border: 1px solid rgba(216, 153, 255, .32);
+  border-radius: 50%;
+  box-shadow: 0 0 45px rgba(185, 103, 255, .25);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--purple-bright);
+  font: 600 .72rem/1 "Chakra Petch", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.topic-hero h1 { max-width: 12ch; margin-bottom: .9rem; }
+.topic-hero > p { font-size: 1.12rem; }
+.topic-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  color: var(--muted);
+}
+.topic-stats span { padding-left: .8rem; border-left: 2px solid var(--purple); }
+.topic-stats strong { color: var(--text); font-family: "Chakra Petch", sans-serif; }
+
+.topic-layout {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 4.5rem);
+  margin-top: 4.5rem;
+}
+
+.topic-nav {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  display: grid;
+  gap: .25rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(17, 8, 29, .72);
+  backdrop-filter: blur(12px);
+}
+.topic-nav > span { margin-bottom: .65rem; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
+.topic-nav a {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  gap: .45rem;
+  align-items: baseline;
+  padding: .55rem .35rem;
+  border-radius: .45rem;
+  font-size: .88rem;
+  transition: background .2s ease, color .2s ease;
+}
+.topic-nav a:hover { background: rgba(185, 103, 255, .12); }
+.topic-nav a span { color: var(--purple-bright); font-family: "Chakra Petch", sans-serif; font-size: .68rem; }
+
+.topic-content section {
+  position: relative;
+  scroll-margin-top: 6rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--line);
+  animation: reveal .55s ease-out both;
+}
+.topic-content section:first-child { border-top: 0; padding-top: 0; }
+.section-index {
+  position: absolute;
+  right: 0;
+  top: 2.25rem;
+  color: rgba(216, 153, 255, .16);
+  font: 700 clamp(3rem, 8vw, 5.5rem)/1 "Chakra Petch", sans-serif;
+  pointer-events: none;
+}
+.topic-content section:first-child .section-index { top: 0; }
+.topic-content h2 { position: relative; z-index: 1; font-size: clamp(1.55rem, 4vw, 2.15rem); }
+.topic-content section > p { position: relative; z-index: 1; font-size: 1.05rem; }
+
+.practice-section {
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 5vw, 3rem) !important;
+  border: 1px solid rgba(185, 103, 255, .42) !important;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 99, 223, .12), transparent 17rem),
+    rgba(25, 12, 42, .78);
+  box-shadow: 0 0 45px rgba(157, 71, 255, .12);
+}
+.practice-section > p { margin-bottom: 2rem; }
+.practice-list { display: grid; gap: 1.2rem; }
+.practice-card {
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(8, 4, 15, .72);
+}
+.practice-label { color: var(--purple-bright); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+.practice-card h3 { margin: .45rem 0 1rem; font: 600 1.1rem/1.35 "Chakra Petch", sans-serif; }
+.practice-options { display: grid; gap: .55rem; }
+.practice-options button {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: .75rem;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: .72rem;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(37, 16, 59, .72);
+  box-shadow: none;
+}
+.practice-options button:hover { transform: none; border-color: var(--purple); }
+.practice-options button.selected {
+  border-color: var(--purple-bright);
+  background: rgba(185, 103, 255, .16);
+  box-shadow: 0 0 18px rgba(185, 103, 255, .15);
+}
+.practice-options button span {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(185, 103, 255, .18);
+  font-size: .78rem;
+}
+.practice-actions { display: grid; gap: .75rem; margin-top: 1rem; }
+.practice-actions .check-button { justify-self: start; margin: 0; }
+.practice-actions .check-button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.answer {
+  padding: .85rem 1rem;
+  border-left: 3px solid;
+  border-radius: .35rem;
+  background: rgba(255, 255, 255, .035);
+}
+.answer.correct { border-color: var(--cyan); }
+.answer.incorrect { border-color: var(--pink); }
+
+@media (max-width: 720px) {
+  .topic-layout { grid-template-columns: 1fr; }
+  .topic-nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topic-nav > span { grid-column: 1 / -1; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ambient-sweep {
+  to { background-position: 220% 0; }
+}
+
+@keyframes float-glow {
+  50% { transform: translate(-1.5rem, 1.5rem) scale(1.15); opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Ed-tech application shell */
+main { max-width: 1280px; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.05rem;
+}
+.brand > span {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border: 1px solid rgba(216, 153, 255, .55);
+  border-radius: .65rem;
+  background: linear-gradient(145deg, rgba(185, 103, 255, .28), rgba(255, 99, 223, .12));
+  box-shadow: 0 0 22px rgba(185, 103, 255, .22);
+  font-size: .72rem;
+}
+.nav-admin {
+  padding: .48rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: rgba(185, 103, 255, .09);
+}
+
+.portal-hero {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 3rem;
+  align-items: center;
+  padding: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  border: 1px solid rgba(185, 103, 255, .28);
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 82% 45%, rgba(185, 103, 255, .22), transparent 19rem),
+    radial-gradient(circle at 10% 10%, rgba(255, 99, 223, .11), transparent 15rem),
+    linear-gradient(145deg, rgba(38, 15, 61, .92), rgba(10, 5, 19, .96));
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .04);
+  animation: reveal .7s ease-out both;
+}
+.portal-copy h1 {
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  margin-bottom: 1.25rem;
+}
+.portal-copy > p { max-width: 34rem; font-size: 1.12rem; }
+.portal-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+.portal-actions a,
+.teacher-primary-link,
+.daily-focus > a {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  padding: .82rem 1.1rem;
+  border: 1px solid rgba(185, 103, 255, .45);
+  border-radius: .75rem;
+  background: linear-gradient(135deg, var(--purple), #8d35ee);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 28px rgba(185, 103, 255, .24);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.portal-actions a:hover,
+.teacher-primary-link:hover,
+.daily-focus > a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 38px rgba(185, 103, 255, .42);
+}
+.portal-actions a.secondary {
+  background: rgba(18, 9, 31, .7);
+  color: var(--purple-bright);
+  box-shadow: none;
+}
+
+.portal-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 24rem;
+}
+.orb-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  border: 1px solid rgba(216, 153, 255, .68);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .32), transparent 18%),
+    radial-gradient(circle, #c871ff 0%, #7e2bd2 38%, #260b48 74%);
+  box-shadow:
+    0 0 55px rgba(185, 103, 255, .55),
+    0 0 120px rgba(255, 99, 223, .22),
+    inset 0 0 32px rgba(255, 255, 255, .16);
+  animation: core-pulse 4s ease-in-out infinite;
+}
+.orb-core span {
+  font: 700 2.1rem/1 "Chakra Petch", sans-serif;
+  text-shadow: 0 0 18px #fff;
+}
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(216, 153, 255, .24);
+  border-radius: 50%;
+  animation: orbit-spin 15s linear infinite;
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 16px var(--cyan);
+}
+.orbit-one { width: 15rem; height: 15rem; }
+.orbit-two { width: 21rem; height: 12rem; transform: rotate(55deg); animation-duration: 20s; }
+.orbit-three { width: 12rem; height: 21rem; transform: rotate(-35deg); animation-duration: 24s; }
+
+.portal-courses { margin-top: 5.5rem; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: end;
+}
+.section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.section-heading > p { max-width: 24rem; text-align: right; }
+.heading-note { color: var(--muted); font-size: .78rem; }
+.portal-courses .index { margin-top: 2rem; }
+
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: end;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255, 99, 223, .14), transparent 16rem),
+    linear-gradient(145deg, rgba(38, 15, 61, .86), rgba(12, 6, 22, .94));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+  animation: reveal .65s ease-out both;
+}
+.dashboard-welcome h1 { max-width: 15ch; font-size: clamp(2.3rem, 5vw, 4.2rem); }
+.dashboard-welcome > div > p { max-width: 38rem; font-size: 1.05rem; }
+.student-avatar {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  flex: 0 0 auto;
+  border: 1px solid rgba(216, 153, 255, .5);
+  border-radius: 1.3rem;
+  background: linear-gradient(145deg, var(--purple), #7430c3);
+  box-shadow: 0 0 32px rgba(185, 103, 255, .35);
+  font: 700 1.4rem "Chakra Petch", sans-serif;
+}
+
+.student-stats,
+.teacher-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.student-stats > div,
+.teacher-metrics > div {
+  display: grid;
+  gap: .35rem;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: rgba(25, 12, 42, .68);
+}
+.student-stats span,
+.teacher-metrics span { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.student-stats strong,
+.teacher-metrics strong { font: 700 2.15rem/1 "Chakra Petch", sans-serif; }
+.student-stats small,
+.teacher-metrics small { color: var(--muted); }
+.mini-progress {
+  height: 5px;
+  overflow: hidden;
+  margin-top: .55rem;
+  border-radius: 99px;
+  background: rgba(185, 103, 255, .12);
+}
+.mini-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--purple), var(--pink), var(--cyan));
+  box-shadow: 0 0 12px var(--purple);
+  transition: width .45s ease;
+}
+
+.dashboard-section { margin-top: 4.5rem; }
+.student-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.student-course-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.65rem;
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(185, 103, 255, .12), transparent 12rem),
+    rgba(18, 9, 31, .82);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.student-course-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(185, 103, 255, .58);
+  box-shadow: 0 18px 45px rgba(129, 48, 217, .18);
+}
+.course-orbit {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid rgba(185, 103, 255, .45);
+  border-radius: 50%;
+  background: rgba(185, 103, 255, .09);
+  box-shadow: 0 0 18px rgba(185, 103, 255, .13);
+}
+.course-orbit span { color: var(--purple-bright); font: 600 .72rem "Chakra Petch", sans-serif; }
+.course-status {
+  display: inline-block;
+  margin-bottom: .6rem;
+  color: var(--cyan);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.student-course-card h3 { font: 600 1.35rem "Chakra Petch", sans-serif; }
+.student-course-card > p { min-height: 4.8rem; margin-top: .45rem; font-size: .92rem; }
+.course-progress-row { display: grid; grid-template-columns: 2.8rem 1fr; gap: .7rem; align-items: center; margin-top: 1.35rem; }
+.course-progress-row > span { color: var(--purple-bright); font: 600 .76rem "Chakra Petch", sans-serif; }
+.course-progress-row .mini-progress { margin: 0; }
+.course-card-actions { display: flex; justify-content: space-between; gap: .8rem; align-items: center; margin-top: 1.4rem; }
+.course-card-actions a { color: var(--purple-bright); font-weight: 600; }
+.course-card-actions button {
+  margin: 0;
+  padding: .42rem .65rem;
+  border: 1px solid var(--line);
+  background: rgba(185, 103, 255, .08);
+  box-shadow: none;
+  font-size: .76rem;
+}
+.course-card-actions button:disabled { opacity: .4; cursor: default; }
+
+.daily-focus {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: end;
+  margin-top: 4.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(185, 103, 255, .38);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 99, 223, .16), transparent 15rem),
+    rgba(25, 12, 42, .78);
+}
+.daily-focus h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.daily-focus > a { flex: 0 0 auto; }
+
+.teacher-welcome { align-items: center; }
+.teacher-primary-link { flex: 0 0 auto; }
+.teacher-metrics { grid-template-columns: repeat(4, 1fr); }
+.teacher-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1.25rem;
+  margin-top: 4.5rem;
+}
+.course-health,
+.teacher-insights,
+.studio-editor {
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: rgba(18, 9, 31, .82);
+}
+.live-status { color: var(--cyan); font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; }
+.live-status i {
+  display: inline-block;
+  width: .55rem;
+  height: .55rem;
+  margin-right: .45rem;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+.course-table { display: grid; margin-top: 1.5rem; }
+.course-table > a {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto auto 1.5rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem .25rem;
+  border-top: 1px solid var(--line);
+  transition: padding .2s ease, background .2s ease;
+}
+.course-table > a:hover { padding-left: .7rem; background: rgba(185, 103, 255, .06); }
+.table-index { color: var(--purple-bright); font: 600 .72rem "Chakra Petch", sans-serif; }
+.table-course { display: grid; gap: .15rem; }
+.table-course strong { font: 600 1.05rem "Chakra Petch", sans-serif; }
+.table-course small { max-width: 28rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table-stat { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.table-arrow { color: var(--purple-bright); }
+.teacher-insights { background: linear-gradient(145deg, rgba(45, 18, 72, .9), rgba(15, 7, 27, .94)); }
+.teacher-insights h2 { font-size: 1.55rem; }
+.health-ring {
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  height: 9.5rem;
+  margin: 2rem auto;
+  border: 1px solid rgba(185, 103, 255, .45);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 103, 255, .14), transparent 70%);
+  box-shadow: 0 0 28px rgba(185, 103, 255, .16), inset 0 0 24px rgba(185, 103, 255, .09);
+}
+.health-ring strong { font: 700 2.4rem/1 "Chakra Petch", sans-serif; }
+.health-ring span { margin-top: -2.2rem; color: var(--muted); font-size: .72rem; }
+.insight-bars { display: grid; gap: .65rem; margin-top: 1.5rem; }
+.insight-bars span { display: flex; justify-content: space-between; padding-top: .65rem; border-top: 1px solid var(--line); }
+.insight-bars i { color: var(--muted); font-style: normal; font-size: .78rem; }
+.insight-bars b { color: var(--purple-bright); font-size: .78rem; }
+
+.studio-editor { margin-top: 4.5rem; }
+.studio-editor-head { display: flex; justify-content: space-between; gap: 2rem; align-items: start; }
+.studio-editor-head h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.secure-badge {
+  padding: .48rem .72rem;
+  border: 1px solid rgba(123, 248, 255, .25);
+  border-radius: 99px;
+  color: var(--cyan);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.studio-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.studio-form label { display: grid; grid-template-columns: 1fr; gap: .35rem; }
+.studio-form label span { color: var(--muted); font-size: .78rem; }
+.studio-form .wide-field { grid-column: 1 / -1; }
+.studio-form input,
+.studio-form textarea {
+  width: 100%;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: rgba(8, 4, 15, .72);
+  color: var(--text);
+  font: inherit;
+}
+.studio-form textarea { min-height: 7rem; resize: vertical; }
+.studio-form input:focus,
+.studio-form textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 18px rgba(185, 103, 255, .16);
+}
+.studio-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
+.studio-actions button { margin: 0; }
+.studio-actions .danger-button {
+  border: 1px solid rgba(255, 99, 223, .32);
+  background: rgba(255, 99, 223, .08);
+  box-shadow: none;
+  color: var(--pink);
+}
+.studio-message { min-height: 1.5rem; margin-top: 1rem; color: var(--cyan); }
+
+@keyframes core-pulse {
+  50% { transform: scale(1.07); box-shadow: 0 0 75px rgba(185, 103, 255, .65), 0 0 140px rgba(255, 99, 223, .28); }
+}
+@keyframes orbit-spin {
+  to { rotate: 360deg; }
+}
+
+@media (max-width: 900px) {
+  .portal-hero { grid-template-columns: 1fr; }
+  .portal-orb { min-height: 19rem; }
+  .student-course-grid { grid-template-columns: 1fr 1fr; }
+  .teacher-metrics { grid-template-columns: 1fr 1fr; }
+  .teacher-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  nav { gap: .8rem; }
+  nav a:not(.brand):not(.nav-admin) { font-size: .82rem; }
+  .portal-hero { padding: 1.5rem; }
+  .portal-orb { min-height: 15rem; transform: scale(.75); }
+  .section-heading,
+  .dashboard-welcome,
+  .daily-focus,
+  .studio-editor-head { align-items: start; flex-direction: column; }
+  .section-heading > p { text-align: left; }
+  .student-stats,
+  .teacher-metrics,
+  .student-course-grid,
+  .studio-form { grid-template-columns: 1fr; }
+  .student-stats > div,
+  .teacher-metrics > div { min-height: 8.5rem; }
+  .course-table > a { grid-template-columns: 2rem 1fr 1.5rem; }
+  .table-stat { display: none; }
+  .daily-focus > a { width: 100%; justify-content: center; }
+}
